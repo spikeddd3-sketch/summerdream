@@ -2,8 +2,9 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 
-const root = path.resolve("dist");
-const port = 5173;
+const clientDist = path.resolve("dist", "client");
+const root = fs.existsSync(path.join(clientDist, "index.html")) ? clientDist : path.resolve("dist");
+const port = Number.parseInt(process.env.PORT || "5173", 10);
 const host = "127.0.0.1";
 
 const types = {
